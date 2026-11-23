@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "necro-gateway": {
+      "command": "./bin/necro",
+      "args": ["mcp", "--stdio"],
+      "env": { "NECRO_DATA": "./necro-data.json", "NECRO_ALLOW_PRIVATE": "true" }
+    },
+    "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] }
+  }
+}

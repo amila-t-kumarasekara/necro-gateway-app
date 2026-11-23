@@ -1,0 +1,24 @@
+{{template "head" .}}
+<h1 class="spooky">The Graveyard</h1>
+<section class="stones" id="stones">
+{{range .Services}}
+<a class="stone {{.Status}}" href="/services/{{.Slug}}">
+  <div class="rip">R.I.P.</div><h2>{{.Name}}</h2>
+  <div class="badges"><span class="badge">{{.Protocol}}</span><span class="badge era">{{.Era}}</span></div>
+  <div class="meta">{{len .Tools}} tools · {{.Status}}{{if eq .Status "dead"}} 💀{{else if eq .Status "alive"}} ✨{{end}}</div>
+</a>
+{{else}}<p class="empty">No souls yet. Perform a séance below.</p>{{end}}
+</section>
+
+<h1 class="spooky">Séance</h1>
+<section class="card">
+<form id="seance">
+  <label>Endpoint or WSDL URL<input name="url" required placeholder="http://localhost:8001/CryptBank"></label>
+  <div class="row"><label>Name (optional)<input name="name" placeholder="crypt_bank"></label>
+  <label>Docs URL (XML-RPC without introspection)<input name="docsUrl" placeholder="http://localhost:8004/docs.html"></label></div>
+  <label class="chk"><input type="checkbox" name="readOnly"> Read-only mode (block anything not recognised as a read)</label>
+  <button type="submit">🕯️ Summon</button>
+</form>
+<pre id="ouija" class="ouija" aria-live="polite" hidden></pre>
+</section>
+{{template "foot"}}

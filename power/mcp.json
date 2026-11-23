@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "necro-gateway": {
+      "command": "necro",
+      "args": ["mcp", "--stdio"],
+      "env": { "NECRO_DATA": "~/.necro/data.json" }
+    }
+  }
+}

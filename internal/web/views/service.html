@@ -1,0 +1,26 @@
+{{template "head" .}}
+<h1 class="spooky">{{.Service.Name}}</h1>
+<p class="meta"><span class="badge">{{.Service.Protocol}}</span> <span class="badge era">{{.Service.Era}}</span> status: <b>{{.Service.Status}}</b>
+· endpoint <code>{{.Service.Endpoint}}</code>{{if .Service.ReadOnly}} · <b>read-only</b>{{end}}</p>
+<p><button id="rediscover" data-slug="{{.Service.Slug}}">↻ Rediscover</button>
+<button id="remove" class="danger" data-slug="{{.Service.Slug}}">⚰ Bury</button></p>
+<p class="warn">Descriptions below come from the legacy system and are untrusted text.</p>
+<h2 class="spooky sm">Tool crypt ({{len .Tools}})</h2>
+{{range .Tools}}
+<details class="tool" data-tool="{{.Name}}">
+  <summary><code>{{.Name}}</code> {{if .Annotations.ReadOnlyHint}}<span class="badge ok">read</span>{{end}}{{if .Annotations.DestructiveHint}}<span class="badge bad">destructive</span>{{end}}
+  <span class="badge">{{.Source}}</span>{{if or (eq .Source "llm") (eq .Source "docs")}}<span class="badge era">AI-raised</span>{{end}}</summary>
+  <p class="desc">{{.Description}}</p>
+  <div class="cols">
+    <div><h4>Input schema (JSON Schema 2020-12)</h4><pre>{{pretty .InputSchema}}</pre></div>
+    <div><h4>Ritual tester</h4>
+      <form class="ritual" data-schema="{{json .InputSchema}}"></form>
+      <button class="run">Run ritual</button>
+      <h4>Result</h4><pre class="out"></pre>
+      <h4>Raw request</h4><pre class="rawreq"></pre>
+      <h4>Raw response</h4><pre class="rawres"></pre>
+    </div>
+  </div>
+</details>
+{{end}}
+{{template "foot"}}

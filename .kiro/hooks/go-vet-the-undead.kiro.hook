@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Go Vet the Undead",
+  "description": "Vet and test the package of any saved Go file.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["internal/**/*.go", "cmd/**/*.go"] },
+  "then": { "type": "runCommand", "command": "go vet ./... && go test ./..." }
+}

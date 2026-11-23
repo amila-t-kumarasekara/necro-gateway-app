@@ -1,0 +1,30 @@
+{{template "head" .}}
+<h1 class="spooky">Connect your agent</h1>
+<section class="card"><h3>Kiro — <code>.kiro/settings/mcp.json</code> (stdio)</h3>
+<pre>{
+  "mcpServers": {
+    "necro-gateway": {
+      "command": "./bin/necro",
+      "args": ["mcp", "--stdio"],
+      "env": { "NECRO_ALLOW_PRIVATE": "true" }
+    }
+  }
+}</pre></section>
+<section class="card"><h3>Any MCP client — Streamable HTTP</h3>
+<pre>{
+  "mcpServers": {
+    "necro-gateway": { "url": "{{.PublicURL}}/mcp", "headers": { "Authorization": "Bearer &lt;token&gt;" } }
+  }
+}</pre>
+<p>Per-service endpoints: {{range .Services}}<code>{{$.PublicURL}}/mcp/{{.Slug}}</code> {{end}}</p></section>
+<section class="card"><h3>Claude Desktop — <code>claude_desktop_config.json</code></h3>
+<pre>{
+  "mcpServers": {
+    "necro-gateway": { "command": "/path/to/necro", "args": ["mcp", "--stdio"] }
+  }
+}</pre></section>
+<section class="card"><h3>A2A</h3><p>Agent card: <a href="/.well-known/agent-card.json"><code>{{.PublicURL}}/.well-known/agent-card.json</code></a><br>
+JSON-RPC endpoint: <code>{{.PublicURL}}/a2a</code> (<code>message/send</code>, <code>tasks/get</code>)</p>
+<pre>curl -s {{.PublicURL}}/a2a -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"message/send",
+ "params":{"message":{"role":"user","messageId":"m1","parts":[{"kind":"data","data":{"tool":"crypt_bank__get_balance","arguments":{"accountId":"666"}}}]}}}'</pre></section>
+{{template "foot"}}

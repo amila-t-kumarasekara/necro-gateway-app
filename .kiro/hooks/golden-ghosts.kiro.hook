@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Golden Ghosts",
+  "description": "When a fixture WSDL is saved, regenerate the golden tool JSON and show the diff.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["testdata/wsdl/**/*.wsdl"] },
+  "then": { "type": "runCommand", "command": "make golden && git --no-pager diff --stat testdata/golden" }
+}

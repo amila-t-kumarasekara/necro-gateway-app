@@ -1,0 +1,5 @@
+bin/
+necro-data.json
+*.tmp
+.DS_Store
+# NOTE: .kiro/ must stay tracked (hackathon requirement).

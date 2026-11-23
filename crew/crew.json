@@ -1,0 +1,14 @@
+{
+  "name": "Necromancer",
+  "description": "Chat bot that talks to legacy SOAP/XML-RPC systems through Necro-Gateway.",
+  "mcpServers": { "necro-gateway": { "command": "necro", "args": ["mcp", "--stdio"] } },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*__transfer|*__book_*|*__cancel_*|*__delete_*|*__reserve_*|*__check_in", "command": "crew/guard.sh" }
+    ],
+    "AgentSpawn": [
+      { "command": "echo 'Skill loaded: legacy-ops (read first, confirm before writes)'" }
+    ]
+  },
+  "skills": ["crew/skills/legacy-ops.md"]
+}

@@ -1,0 +1,10 @@
+{{define "head"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · Necro-Gateway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body data-needs-key="{{.NeedsKey}}"><div class="fog"></div><div class="fog f2"></div>
+<header><a class="brand" href="/">🪦 <span>Necro-Gateway</span></a>
+<nav><a href="/">Graveyard</a><a href="/connect">Connect</a><a href="/.well-known/agent-card.json">A2A card</a></nav>
+{{if .NeedsKey}}<input id="apikey" type="password" placeholder="API key" aria-label="API key">{{end}}</header><main>{{end}}
+{{define "foot"}}</main><footer>Don't migrate the dead — raise them. 🕯️</footer><script src="/static/app.js"></script></body></html>{{end}}

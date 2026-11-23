@@ -1,0 +1,255 @@
+{
+  "endpoint": "http://www.dneonline.com/calculator.asmx",
+  "tools": [
+    {
+      "name": "calculator__add",
+      "service": "calculator",
+      "title": "Add",
+      "description": "Adds two integers.",
+      "inputSchema": {
+        "properties": {
+          "intA": {
+            "type": "integer"
+          },
+          "intB": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "intA",
+          "intB"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "AddResult": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "AddResult"
+        ],
+        "type": "object"
+      },
+      "annotations": {},
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "document",
+        "use": "literal",
+        "wrapped": true,
+        "soapAction": "http://tempuri.org/Add",
+        "operationName": "Add",
+        "inputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "http://tempuri.org/",
+              "local": "Add"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "http://tempuri.org/",
+              "local": "AddResponse"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "http://tempuri.org/",
+          "local": "Add"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "intA"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          },
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "intB"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "http://tempuri.org/",
+          "local": "AddResponse"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "AddResult"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    },
+    {
+      "name": "calculator__divide",
+      "service": "calculator",
+      "title": "Divide",
+      "description": "SOAP 1.1 operation Divide (document/literal)",
+      "inputSchema": {
+        "properties": {
+          "intA": {
+            "type": "integer"
+          },
+          "intB": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "intA",
+          "intB"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "DivideResult": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "DivideResult"
+        ],
+        "type": "object"
+      },
+      "annotations": {},
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "document",
+        "use": "literal",
+        "wrapped": true,
+        "soapAction": "http://tempuri.org/Divide",
+        "operationName": "Divide",
+        "inputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "http://tempuri.org/",
+              "local": "Divide"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "http://tempuri.org/",
+              "local": "DivideResponse"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "http://tempuri.org/",
+          "local": "Divide"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "intA"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          },
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "intB"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "http://tempuri.org/",
+          "local": "DivideResponse"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "http://tempuri.org/",
+              "local": "DivideResult"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    }
+  ]
+}

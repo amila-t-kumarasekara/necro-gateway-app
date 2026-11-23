@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Schema Guard",
+  "description": "Fast property-test feedback (P5, P8) whenever the XSD mapper changes.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["internal/schema/**/*.go"] },
+  "then": { "type": "runCommand", "command": "go test ./internal/schema -run 'TestPropRecursiveTerminates|TestPropRequiredMatchesMinOccurs' -rapid.checks=500" }
+}

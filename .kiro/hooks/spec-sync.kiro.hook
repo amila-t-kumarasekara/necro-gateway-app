@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Spec Sync",
+  "description": "After an agent run, check tasks.md completion and update the README feature table.",
+  "version": "1",
+  "when": { "type": "agentStop" },
+  "then": { "type": "askAgent", "prompt": "Check every .kiro/specs/*/tasks.md for unchecked tasks that are actually implemented (look at the code/tests) and tick them. Then update the 'Supported features' table in README.md to match. Do not change anything else." }
+}

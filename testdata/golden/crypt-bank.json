@@ -1,0 +1,696 @@
+{
+  "endpoint": "http://localhost:8001/CryptBank",
+  "tools": [
+    {
+      "name": "crypt_bank__get_balance",
+      "service": "crypt_bank",
+      "title": "Get Balance",
+      "description": "Current balance of an account.",
+      "inputSchema": {
+        "properties": {
+          "accountId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "GetBalanceReturn": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "GetBalanceReturn"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "rpc",
+        "use": "encoded",
+        "soapAction": "urn:cryptbank#GetBalance",
+        "operationName": "GetBalance",
+        "operationNs": "urn:cryptbank",
+        "inputParts": [
+          {
+            "name": "accountId",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "GetBalanceReturn",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "double"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "accountId"
+            },
+            "key": "accountId",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "GetBalanceReturn"
+            },
+            "key": "GetBalanceReturn",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "double"
+            }
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    },
+    {
+      "name": "crypt_bank__list_transactions",
+      "service": "crypt_bank",
+      "title": "List Transactions",
+      "description": "Transactions between two ISO dates (empty = all).",
+      "inputSchema": {
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "ListTransactionsReturn": {
+            "items": {
+              "properties": {
+                "amount": {
+                  "type": "number"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "memo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "memo",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ListTransactionsReturn"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "rpc",
+        "use": "encoded",
+        "soapAction": "urn:cryptbank#ListTransactions",
+        "operationName": "ListTransactions",
+        "operationNs": "urn:cryptbank",
+        "inputParts": [
+          {
+            "name": "accountId",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": "from",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": "to",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "ListTransactionsReturn",
+            "type": {
+              "space": "urn:cryptbank",
+              "local": "ArrayOfTransaction"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "accountId"
+            },
+            "key": "accountId",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": {
+              "space": "",
+              "local": "from"
+            },
+            "key": "from",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": {
+              "space": "",
+              "local": "to"
+            },
+            "key": "to",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "ListTransactionsReturn"
+            },
+            "key": "ListTransactionsReturn",
+            "kind": "array",
+            "xsdType": {
+              "space": "urn:cryptbank",
+              "local": "ArrayOfTransaction"
+            },
+            "soapArray": true,
+            "item": {
+              "name": {
+                "space": "",
+                "local": "item"
+              },
+              "kind": "complex",
+              "xsdType": {
+                "space": "urn:cryptbank",
+                "local": "Transaction"
+              },
+              "children": [
+                {
+                  "name": {
+                    "space": "",
+                    "local": "id"
+                  },
+                  "kind": "simple",
+                  "xsdType": {
+                    "space": "http://www.w3.org/2001/XMLSchema",
+                    "local": "int"
+                  }
+                },
+                {
+                  "name": {
+                    "space": "",
+                    "local": "date"
+                  },
+                  "kind": "simple",
+                  "xsdType": {
+                    "space": "http://www.w3.org/2001/XMLSchema",
+                    "local": "string"
+                  }
+                },
+                {
+                  "name": {
+                    "space": "",
+                    "local": "memo"
+                  },
+                  "kind": "simple",
+                  "xsdType": {
+                    "space": "http://www.w3.org/2001/XMLSchema",
+                    "local": "string"
+                  }
+                },
+                {
+                  "name": {
+                    "space": "",
+                    "local": "amount"
+                  },
+                  "kind": "simple",
+                  "xsdType": {
+                    "space": "http://www.w3.org/2001/XMLSchema",
+                    "local": "double"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    },
+    {
+      "name": "crypt_bank__transfer",
+      "service": "crypt_bank",
+      "title": "Transfer",
+      "description": "Move money between accounts. Irreversible.",
+      "inputSchema": {
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "fromAccount": {
+            "type": "string"
+          },
+          "toAccount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fromAccount",
+          "toAccount",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "TransferReturn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "TransferReturn"
+        ],
+        "type": "object"
+      },
+      "annotations": {},
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "rpc",
+        "use": "encoded",
+        "soapAction": "urn:cryptbank#Transfer",
+        "operationName": "Transfer",
+        "operationNs": "urn:cryptbank",
+        "inputParts": [
+          {
+            "name": "fromAccount",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": "toAccount",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "double"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "TransferReturn",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "fromAccount"
+            },
+            "key": "fromAccount",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": {
+              "space": "",
+              "local": "toAccount"
+            },
+            "key": "toAccount",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          },
+          {
+            "name": {
+              "space": "",
+              "local": "amount"
+            },
+            "key": "amount",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "double"
+            }
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "TransferReturn"
+            },
+            "key": "TransferReturn",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    },
+    {
+      "name": "crypt_bank__get_customer",
+      "service": "crypt_bank",
+      "title": "Get Customer",
+      "description": "Customer master record.",
+      "inputSchema": {
+        "properties": {
+          "customerId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customerId"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "GetCustomerReturn": {
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "address",
+              "tags"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "GetCustomerReturn"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "rpc",
+        "use": "encoded",
+        "soapAction": "urn:cryptbank#GetCustomer",
+        "operationName": "GetCustomer",
+        "operationNs": "urn:cryptbank",
+        "inputParts": [
+          {
+            "name": "customerId",
+            "type": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "GetCustomerReturn",
+            "type": {
+              "space": "urn:cryptbank",
+              "local": "Customer"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "customerId"
+            },
+            "key": "customerId",
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "string"
+            }
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "",
+          "local": ""
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "children": [
+          {
+            "name": {
+              "space": "",
+              "local": "GetCustomerReturn"
+            },
+            "key": "GetCustomerReturn",
+            "kind": "complex",
+            "xsdType": {
+              "space": "urn:cryptbank",
+              "local": "Customer"
+            },
+            "children": [
+              {
+                "name": {
+                  "space": "",
+                  "local": "id"
+                },
+                "kind": "simple",
+                "xsdType": {
+                  "space": "http://www.w3.org/2001/XMLSchema",
+                  "local": "string"
+                }
+              },
+              {
+                "name": {
+                  "space": "",
+                  "local": "name"
+                },
+                "kind": "simple",
+                "xsdType": {
+                  "space": "http://www.w3.org/2001/XMLSchema",
+                  "local": "string"
+                }
+              },
+              {
+                "name": {
+                  "space": "",
+                  "local": "address"
+                },
+                "kind": "simple",
+                "xsdType": {
+                  "space": "http://www.w3.org/2001/XMLSchema",
+                  "local": "string"
+                }
+              },
+              {
+                "name": {
+                  "space": "",
+                  "local": "tags"
+                },
+                "kind": "array",
+                "xsdType": {
+                  "space": "urn:cryptbank",
+                  "local": "ArrayOfString"
+                },
+                "soapArray": true,
+                "item": {
+                  "name": {
+                    "space": "",
+                    "local": "item"
+                  },
+                  "kind": "simple",
+                  "xsdType": {
+                    "space": "http://www.w3.org/2001/XMLSchema",
+                    "local": "string"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    }
+  ]
+}

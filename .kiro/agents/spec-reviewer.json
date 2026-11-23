@@ -1,0 +1,7 @@
+{
+  "name": "spec-reviewer",
+  "description": "Reports every acceptance criterion in .kiro/specs that has no test.",
+  "prompt": "Read .kiro/specs/**/requirements.md and the current git diff. For each EARS acceptance criterion, find the test (unit, golden or TestProp*) that covers it. Output a table: criterion → test or MISSING. Do not edit files.",
+  "tools": ["fsRead", "shell"],
+  "resources": ["file://.kiro/specs/**/requirements.md"]
+}

@@ -1,0 +1,2 @@
+# Design — SOAP discovery
+`discovery.Discover` → `soap.Locate` (probe order) → `soap.Resolver` (visited-set, depth/doc/byte limits, seeded first fetch) → `soap.Describe` (indexes messages/portTypes/bindings across all WSDL docs by `{tns}name`, walks service ports, dedupes by portType preferring SOAP 1.1, builds a `domain.Tool` per operation via `schema.Mapper`). WSDL 2.0 is detected and reported as unsupported (cut-list item).

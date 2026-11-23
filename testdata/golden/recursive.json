@@ -1,0 +1,246 @@
+{
+  "endpoint": "http://example.invalid/tree",
+  "tools": [
+    {
+      "name": "recursive__get_tree",
+      "service": "recursive",
+      "title": "Get Tree",
+      "description": "SOAP 1.1 operation GetTree (document/literal)",
+      "inputSchema": {
+        "$defs": {
+          "Node": {
+            "properties": {
+              "@id": {
+                "type": "integer"
+              },
+              "children": {
+                "items": {
+                  "$ref": "#/$defs/Node"
+                },
+                "type": "array"
+              },
+              "label": {
+                "type": "string"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Node"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "@id"
+            ],
+            "type": "object"
+          }
+        },
+        "properties": {
+          "rootId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rootId"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Node": {
+            "properties": {
+              "@id": {
+                "type": "integer"
+              },
+              "children": {
+                "items": {
+                  "$ref": "#/$defs/Node"
+                },
+                "type": "array"
+              },
+              "label": {
+                "type": "string"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Node"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "@id"
+            ],
+            "type": "object"
+          }
+        },
+        "properties": {
+          "root": {
+            "$ref": "#/$defs/Node"
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "binding": {
+        "soapVersion": "1.1",
+        "style": "document",
+        "use": "literal",
+        "wrapped": true,
+        "soapAction": "urn:tree/GetTree",
+        "operationName": "GetTree",
+        "inputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "urn:tree",
+              "local": "GetTree"
+            }
+          }
+        ],
+        "outputParts": [
+          {
+            "name": "parameters",
+            "element": {
+              "space": "urn:tree",
+              "local": "GetTreeResponse"
+            }
+          }
+        ]
+      },
+      "inShape": {
+        "name": {
+          "space": "urn:tree",
+          "local": "GetTree"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "urn:tree",
+              "local": "rootId"
+            },
+            "kind": "simple",
+            "xsdType": {
+              "space": "http://www.w3.org/2001/XMLSchema",
+              "local": "int"
+            },
+            "qualified": true
+          }
+        ]
+      },
+      "outShape": {
+        "name": {
+          "space": "urn:tree",
+          "local": "GetTreeResponse"
+        },
+        "kind": "complex",
+        "xsdType": {
+          "space": "",
+          "local": ""
+        },
+        "qualified": true,
+        "children": [
+          {
+            "name": {
+              "space": "urn:tree",
+              "local": "root"
+            },
+            "kind": "complex",
+            "xsdType": {
+              "space": "urn:tree",
+              "local": "Node"
+            },
+            "qualified": true,
+            "children": [
+              {
+                "name": {
+                  "space": "urn:tree",
+                  "local": "label"
+                },
+                "kind": "simple",
+                "xsdType": {
+                  "space": "http://www.w3.org/2001/XMLSchema",
+                  "local": "string"
+                },
+                "qualified": true
+              },
+              {
+                "name": {
+                  "space": "urn:tree",
+                  "local": "children"
+                },
+                "kind": "array",
+                "xsdType": {
+                  "space": "",
+                  "local": ""
+                },
+                "qualified": true,
+                "item": {
+                  "name": {
+                    "space": "urn:tree",
+                    "local": "children"
+                  },
+                  "kind": "any",
+                  "xsdType": {
+                    "space": "urn:tree",
+                    "local": "Node"
+                  },
+                  "qualified": true
+                }
+              },
+              {
+                "name": {
+                  "space": "urn:tree",
+                  "local": "parent"
+                },
+                "kind": "any",
+                "xsdType": {
+                  "space": "urn:tree",
+                  "local": "Node"
+                },
+                "qualified": true,
+                "nillable": true
+              },
+              {
+                "name": {
+                  "space": "",
+                  "local": "id"
+                },
+                "kind": "simple",
+                "xsdType": {
+                  "space": "http://www.w3.org/2001/XMLSchema",
+                  "local": "int"
+                },
+                "attr": true
+              }
+            ]
+          }
+        ]
+      },
+      "source": "wsdl",
+      "enabled": true
+    }
+  ]
+}
