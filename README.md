@@ -4,7 +4,6 @@
 
 Necro-Gateway discovers legacy **SOAP/WSDL** and **XML-RPC** services and exposes every operation as an **MCP tool**, with an **A2A agent card** on top. Point it at a 2005 enterprise endpoint and Claude, Kiro, or any MCP/A2A agent can call it within seconds.
 
-Built for Kiroween 2026 (category: Frankenstein). Architecture and plan: [`NECRO-GATEWAY.md`](NECRO-GATEWAY.md).
 
 ## Quick start
 
